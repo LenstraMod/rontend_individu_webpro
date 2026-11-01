@@ -1,16 +1,53 @@
-# React + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# 📦 Tugas WebPro
 
-Currently, two official plugins are available:
+Dibangun menggunakan React dan Axios.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+</div>
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 👤 Identitas
 
-## Expanding the Oxlint configuration
+| | |
+|:--|:--|
+| **Nama** | Abraham Shalom Nadeak |
+| **NIM** | 103022400008 |
+| **Mata Kuliah** | Perancangan & Pemrograman Web |
+| **Kelas** | BS1SE-48-REG-02 |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+---
+
+## 🛠️ Dibangun Dengan
+
+<div align="center">
+
+| Logo | Teknologi | Kegunaan |
+|:--:|:--|:--|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" width="48" alt="React" /> | **React** | Library UI berbasis komponen |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" width="48" alt="Tailwind CSS" /> | **Tailwind CSS** | Styling dengan utility class |
+| <img src="https://cdn.simpleicons.org/axios/5A29E4" width="48" alt="Axios" /> | **Axios** | HTTP client untuk GET dan POST ke API |
+| <img src="https://img.shields.io/badge/AJAX-0B7285?style=for-the-badge" alt="AJAX" /> | **AJAX** | Pengambilan dan pengiriman data tanpa reload halaman |
+
+</div>
+
+---
+
+## ✨ Fitur
+
+| Fitur | Keterangan |
+|:--|:--|
+| Daftar produk | Mengambil data produk dari API menggunakan Axios |
+| Loading & error state | Menampilkan indikator memuat dan pesan error sesuai status |
+| Tambah produk | Form modal untuk mengirim produk baru lewat POST |
+| Retry | Memuat ulang data jika terjadi kegagalan |
+
+---
+
+## 🚀 Menjalankan Proyek
+
+```bash
+pnpm install
+pnpm dev
+```
