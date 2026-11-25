@@ -5,6 +5,7 @@ import Button from "./button";
 export default function AddModal({ onClose, onSubmit }) {
   const [form, setForm] = useState({
     title: "",
+    description: "",
     category: "",
     price: "",
     image: "",
@@ -22,10 +23,11 @@ export default function AddModal({ onClose, onSubmit }) {
     setError(null);
     try {
       await onSubmit({
-        title: form.title,
-        category: form.category,
-        price: Number(form.price),
-        images: [form.image],
+        productName: form.title,
+        productDescription: form.description,
+        productPrice: Number(form.price),
+        category: form.category || undefined,
+        imageUrl: form.image || undefined,
       });
     } catch {
       setError("Gagal menambahkan produk");
@@ -50,6 +52,12 @@ export default function AddModal({ onClose, onSubmit }) {
           value={form.title}
           onChange={handleChange}
           placeholder="Nama produk"
+        />
+        <Input
+          name="description"
+          value={form.description}
+          onChange={handleChange}
+          placeholder="Deskripsi"
         />
         <Input
           name="category"

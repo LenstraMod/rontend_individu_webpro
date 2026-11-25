@@ -6,16 +6,17 @@ import { Plus } from "lucide-react";
 import AddModal from "./components/AddModal";
 import Button from "./components/button";
 
-
 function App() {
   const [products, setProducts] = useState([]);
+  const [showModal, setShowModal] = useState(false);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [retry, setRetry] = useState(0);
 
-  const [showModal, setShowModal] = useState(false);
-
   const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+
+  const API = "http://localhost:3000"
 
   useEffect(() => {
     async function getProducts() {
@@ -24,10 +25,10 @@ function App() {
         setError(null);
 
         const [response] = await Promise.all([
-          axios.get("https://dummyjson.com/products"),
+          axios.get(`${API}/product`),
           sleep(5000),
         ]);
-        setProducts(response.data.products);
+        setProducts(response.data);
       } catch (error) {
         if (error.response) {
           const status = error.response.status;
@@ -51,7 +52,10 @@ function App() {
   }, [retry]);
 
   async function handleAdd(newProduct) {
-    const res = await axios.post("https://dummyjson.com/products/add", newProduct);
+    const res = await axios.post(
+      `${API}/product`,
+      newProduct,
+    );
     setProducts((prev) => [res.data, ...prev]);
     setShowModal(false);
   }
@@ -68,26 +72,38 @@ function App() {
           <p className="text-red-500 font-bold text-7xl">
             Error {error.status && `- ${error.status} - ${error.message}`}
           </p>
-        ) : (
+        ) : products && products.length !== 0 ? (
           <div className="item-list grid grid-cols-2 md:grid-cols-8 gap-4">
             {products.map((prod) => (
               <ProductCard
                 key={prod.id}
-                title={prod.title}
+                title={prod.productName}
                 category={prod.category}
-                price={prod.price}
-                image={prod.images[0]}
+                price={Number(prod.productPrice)}
+                image={prod.imageUrl}
               />
             ))}
           </div>
+        ) : (
+          <p className="flex items-center justify-center text-3xl font-semibold">
+            Daftar Kosong....
+          </p>
         )}
       </main>
       <div className="fixed bottom-10 right-10 flex gap-5">
-        <Button color={`bg-blue-500`} onClick={() => setShowModal(true)} value={<Plus />}/>
-        <Button color={`bg-red-500`} onClick={() => setRetry((r) => r + 1)} value={'Retry'}/>
+        <Button
+          color={`bg-blue-500`}
+          onClick={() => setShowModal(true)}
+          value={<Plus />}
+        />
+        <Button
+          color={`bg-red-500`}
+          onClick={() => setRetry((r) => r + 1)}
+          value={"Retry"}
+        />
       </div>
       {showModal && (
-        <AddModal onClose={() => setShowModal(false)} onSubmit={handleAdd}/>
+        <AddModal onClose={() => setShowModal(false)} onSubmit={handleAdd} />
       )}
     </>
   );
