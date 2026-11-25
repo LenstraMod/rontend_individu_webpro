@@ -2,7 +2,7 @@
 
 # 📦 Tugas WebPro
 
-Dibangun menggunakan React dan Axios.
+Aplikasi daftar produk (frontend) yang dibangun menggunakan **React** dan terhubung ke backend NestJS (`backend_indv`) menggunakan **Axios** untuk mengambil dan menambah data produk.
 
 </div>
 
@@ -13,7 +13,7 @@ Dibangun menggunakan React dan Axios.
 | | |
 |:--|:--|
 | **Nama** | Abraham Shalom Nadeak |
-| **NIM** | 103022400008 |
+| **NIM** | 1030224000080 |
 | **Mata Kuliah** | Perancangan & Pemrograman Web |
 | **Kelas** | BS1SE-48-REG-02 |
 
