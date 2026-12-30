@@ -1,9 +1,10 @@
 import { useState } from "react";
 import Input from "./Input";
 import Button from "./button";
+import AiAssist from "./AiAssist";
 import { validateProductForm } from "../utils/productUtils";
 
-export default function AddModal({ onClose, onSubmit }) {
+export default function AddModal({ api, onClose, onSubmit }) {
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -25,6 +26,18 @@ export default function AddModal({ onClose, onSubmit }) {
         return next;
       });
     }
+  };
+
+  // Hasil AI hanya mengisi form; pengguna tetap memeriksa lalu menekan Simpan.
+  const applyDraft = (draft) => {
+    setForm((prev) => ({
+      ...prev,
+      title: draft.productName,
+      description: draft.productDescription,
+      category: draft.category,
+      price: String(draft.productPrice),
+    }));
+    setFieldErrors({});
   };
 
   const handleSubmit = async (e) => {
@@ -61,9 +74,11 @@ export default function AddModal({ onClose, onSubmit }) {
         onSubmit={handleSubmit}
         noValidate
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-xl bg-white p-6 flex flex-col gap-4"
+        className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-xl bg-white p-6 flex flex-col gap-4"
       >
         <h2 className="text-2xl font-bold">Tambah Produk</h2>
+
+        <AiAssist api={api} onDraft={applyDraft} />
 
         <div>
           <Input

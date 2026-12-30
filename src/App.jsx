@@ -8,7 +8,7 @@ import Button from "./components/button";
 import { filterProducts } from "./utils/productUtils";
 import { useDebounce } from "./hooks/useDebounce";
 
-const API = "http://localhost:3000";
+const API = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 const PAGE_SIZE = 16;
 
 function App() {
@@ -157,7 +157,11 @@ function App() {
         />
       </div>
       {showModal && (
-        <AddModal onClose={handleCloseModal} onSubmit={handleAdd} />
+        <AddModal
+          api={API}
+          onClose={handleCloseModal}
+          onSubmit={handleAdd}
+        />
       )}
     </>
   );
